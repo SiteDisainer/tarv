@@ -1,0 +1,32 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Раскладка — исправление текста</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#152d29;font:16px Arial,sans-serif}main,header{width:min(1030px,92%);margin:auto}header,nav,footer,.row,button{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:86px;font-weight:bold;font-size:21px;letter-spacing:-.8px}button{cursor:pointer;color:inherit;background:none;border:none;font:inherit;gap:8px;justify-content:center;border-radius:12px;padding:11px 16px}button:hover{background:#dcebe4}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav{gap:10px}nav svg,#copy{background:#123e35;color:white}nav svg{width:38px;height:38px;padding:7px;border-radius:11px}header button{font-size:14px;font-weight:500}article{position:relative;padding:48px 0 34px}h1{font-size:clamp(33px,5vw,58px);letter-spacing:-.055em;margin:0 0 15px}p{color:#60736c;line-height:1.5;margin:0}aside{position:absolute;right:5%;top:24%;display:flex;gap:12px;transform:rotate(-9deg)}kbd{display:grid;place-items:center;font:bold 46px Arial;width:94px;height:90px;border:2px solid #24463c;background:#fff;border-radius:20px;box-shadow:0 9px #acbdb5,0 11px #24463c,0 20px 18px #133d311a}kbd+kbd{transform:translateY(18px) rotate(20deg);background:#99efbf;box-shadow:0 9px #54b387,0 11px #24463c,0 20px 18px #133d311a}
+section{display:grid;grid-template-columns:1fr 1fr;position:relative;border:1px solid #d8e3dd;border-radius:24px;background:white;box-shadow:0 12px 35px #24463c09}div.panel{padding:24px;min-width:0}.panel+div{background:#e6f6ed;border-radius:0 24px 24px 0;border-left:1px solid #d8e3dd}.row{height:40px;font-weight:600}.panel+div .row{padding-left:22px}textarea{resize:none;background:none;border:0;width:100%;height:185px;display:block;font:26px/1.45 Arial;color:inherit;margin:20px 0;outline:none}textarea:focus-visible{box-shadow:0 2px #75cca0}textarea::placeholder{color:#97a59f}footer{height:46px;font-size:14px;color:#62756d}#swap{position:absolute;left:50%;top:20px;transform:translateX(-50%);background:white;border:1px solid #d6e2dc;border-radius:50%;padding:12px}#swap:hover,#copy:hover{background:#287460;color:white}#clear{margin-right:18px}#copy{padding:13px 19px}small{font-size:13px;color:#537568}summary{cursor:pointer}details{margin:26px 0;line-height:1.6}dialog{border:none;border-radius:20px;max-width:min(90%,440px);padding:30px;color:inherit}dialog::backdrop{background:#10272055}dialog button{margin:16px auto 0;background:#99efbf}#example{margin:20px auto;font-size:15px;color:#376455}#example b{border-bottom:1px dashed}
+@media(max-width:850px){aside{display:none}}@media(max-width:650px){section{grid-template-columns:1fr}header{height:65px;font-size:18px}header button{padding:6px}article{padding:24px 0}div.panel{padding:15px}.panel+div{border-radius:0 0 24px 24px;border:0}.panel+div .row{padding:0}textarea{height:95px;font-size:21px;margin:10px 0}#swap{top:50%;transform:translate(-50%,-50%) rotate(90deg)}#clear{margin:0}footer{font-size:12px}}
+</style>
+<header><nav><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></svg>Раскладка</nav><button onclick="help.showModal()">Как это работает?</button></header>
+<main><article><h1>Исправить раскладку</h1><p>Вставь текст, набранный не на том языке. Результат появится сразу.</p><aside aria-hidden=true><kbd>G</kbd><kbd>П</kbd></aside></article>
+<section><div class=panel><div class=row><span id=from></span><button id=clear title="Очистить" aria-label="Очистить"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div><textarea id=src aria-label="Исходный текст" spellcheck=false placeholder="Введи или вставь текст…">ghbdtn</textarea><footer><button id=paste><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H5v17h14V4h-3"/></svg>Вставить</button><span id=count></span></footer></div>
+<div class=panel><div class=row><span id=to></span></div><textarea readonly id=out aria-label="Результат" placeholder="Результат"></textarea><footer><small id=status aria-live=polite></small><button id=copy><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/></svg>Копировать</button></footer></div>
+<button id=swap aria-label="Поменять местами" title="Поменять местами"><svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg></button></section>
+<button id=example>Попробовать пример <b>Rfr ltkf&amp;</b></button></main>
+<dialog id=help><h2>Как это работает?</h2><p>Сайт определяет раскладку по большинству букв и заменяет каждый символ по расположению клавиш на английской и русской клавиатуре. Например, G соответствует П. Стрелки меняют текст и результат местами. Всё происходит в браузере.</p><button onclick="help.close()">Понятно</button></dialog>
+<script>
+const en="\x60qwertyuiop[]asdfghjkl;'zxcvbnm,./~QWERTYUIOP{}ASDFGHJKL:\"ZXCVBNM<>?@#$^&|",ru="ёйцукенгшщзхъфывапролджэячсмитьбю.ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ,\"№;:?/";
+const $=id=>document.getElementById(id),a=$('src'),b=$('out'),msg=$('status');
+let rev=false;
+function update(auto=true){
+let s=a.value,d=(s.match(/[а-яё]/gi)||[]).length-(s.match(/[a-z]/gi)||[]).length;
+if(auto&&d)rev=d>0;
+let [x,y]=rev?[ru,en]:[en,ru];
+b.value=Array.from(s,c=>y[x.indexOf(c)]??c).join('');
+$('from').textContent=rev?'Русский':'Английский';$('to').textContent=rev?'Английский':'Русский';
+$('count').textContent='Символов: '+Array.from(s).length;msg.textContent='';$('copy').disabled=!s}
+a.oninput=()=>update();a.onfocus=()=>{if(initial)a.select();initial=false};let initial=true;
+$('clear').onclick=()=>{a.value='';update();a.focus()};
+$('swap').onclick=()=>{a.value=b.value;rev=!rev;update(false)};
+$('example').onclick=()=>{a.value='Rfr ltkf&';update()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(b.value);msg.textContent='Скопировано ✓'}catch{b.select();msg.textContent='Нажми Ctrl+C'}};
+$('paste').onclick=async()=>{try{a.value=await navigator.clipboard.readText();update()}catch{a.focus();a.select();msg.textContent='Нажми Ctrl+V'}};
+update()
+</script></html>
